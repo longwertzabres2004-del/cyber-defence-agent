@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Cyber Defence Agent</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#14202e;--mu:#5d6b7c;--bd:#dde3ec;--ac:#1d5fd1;--lo:#1e9e5a;--me:#d79a0b;--hi:#e0661a;--cr:#d62f3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141c;--card:#17202b;--tx:#e8eef6;--mu:#97a5b7;--bd:#2a3644;--ac:#5b9bff;--lo:#38c27a;--me:#f0b429;--hi:#ff8a45;--cr:#ff5a6a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141c;--card:#17202b;--tx:#e8eef6;--mu:#97a5b7;--bd:#2a3644;--ac:#5b9bff;--lo:#38c27a;--me:#f0b429;--hi:#ff8a45;--cr:#ff5a6a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px 0;max-width:1100px;margin:auto}h1{font-size:19px;margin:0}
+.sub{color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;max-width:1100px;margin:auto}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;font:inherit;font-size:14px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.c h2{font-size:15px;margin:0 0 8px}
+.pill{display:inline-block;padding:1px 9px;border-radius:12px;font-size:12px;font-weight:600;color:#fff}
+.Low{background:var(--lo)}.Medium{background:var(--me)}.High{background:var(--hi)}.Critical{background:var(--cr)}
+.big{font-size:44px;font-weight:700;line-height:1}
+.bar{height:7px;background:var(--bd);border-radius:4px;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px}
+button.b.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+textarea,select,input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit}
+.ev{border-left:4px solid var(--bd);padding:6px 10px;margin:6px 0;background:var(--bg);border-radius:0 8px 8px 0;font-size:13px}
+.ev.Low{border-color:var(--lo);color:var(--tx)}.ev.Medium{border-color:var(--me)}.ev.High{border-color:var(--hi)}.ev.Critical{border-color:var(--cr)}
+.ev.Low,.ev.Medium,.ev.High,.ev.Critical{background:var(--bg)}
+.mu{color:var(--mu);font-size:12.5px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}
+svg{width:100%;height:120px;display:block}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lo);margin-right:5px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}
+ul{margin:4px 0;padding-left:18px}
+.bub{padding:8px 11px;border-radius:12px;margin:6px 0;max-width:88%;font-size:14px}.bub.me{background:var(--ac);color:#fff;margin-left:auto}.bub.bot{background:var(--bg);border:1px solid var(--bd)}
+label{display:block;font-size:12.5px;color:var(--mu)}
+:root{--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.05)}
+body{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:12px;padding:16px 16px 6px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--ac);display:grid;place-items:center;font-size:21px;flex:none}
+.hd{flex:1;min-width:0}h1{font-size:18px;letter-spacing:-.01em}
+.ib{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:16px;flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:none;margin:0;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:1 0 66px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--mu);border-radius:12px;padding:6px 4px;font-size:11px}
+nav button .ni{font-size:19px;line-height:1}
+nav button.on{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-weight:600}
+main{padding-bottom:96px}
+.c{border-radius:16px;box-shadow:var(--sh);padding:16px}
+.c h2{font-size:14px;color:var(--mu);font-weight:600}
+.hl{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.pill{font-size:11.5px;padding:2px 10px}
+button.b{min-height:40px;border-radius:10px;font-weight:600}button.b:active{transform:scale(.97)}
+.ev{border-radius:12px;padding:10px 12px;line-height:1.45}
+.bub{font-size:14.5px;padding:10px 13px}
+#toast{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:460px;margin:auto;z-index:40;color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.28);transform:translateY(-170%);transition:transform .35s}
+#toast.show{transform:none}#toast b{flex:1 0 100%}#toast span{flex:1;font-size:13px}#toast button{background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(min-width:760px){.hero{grid-column:span 2}}
+@media(min-width:900px){body{padding-left:216px}nav{top:0;right:auto;width:216px;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding:18px 10px;gap:4px}nav button{flex:none;flex-direction:row;gap:10px;font-size:14px;padding:10px 12px;justify-content:flex-start}main{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="logo">🛡️</div><div class="hd"><h1>Cyber Defence Agent</h1><div class="sub"><span class="live"></span>Monitoring 3 devices · demo data</div></div><button class="ib" onclick="tg()" aria-label="Toggle dark mode">🌓</button></header>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+  const API_BASE = "http://localhost:8000";
+const WS_BASE = "ws://localhost:8000";
+
+const auth = {
+  access: localStorage.getItem("cda_access") || "",
+  refresh: localStorage.getItem("cda_refresh") || "",
+  convId: localStorage.getItem("cda_conv") || null,
+};
+
+function saveTokens(t) {
+  auth.access = t.access_token;
+  auth.refresh = t.refresh_token;
+  localStorage.setItem("cda_access", t.access_token);
+  localStorage.setItem("cda_refresh", t.refresh_token);
+}
+
+async function loginDemo(
+  email = "demo@cyberdefence.local",
+  password = "DemoCyberUser!2026"
+) {
+  const res = await fetch(`${API_BASE}/api/v1/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!res.ok) throw new Error("Login failed");
+  const data = await res.json();
+  saveTokens(data.tokens);
+  return data.user;
+}
+
+async function refreshSession() {
+  if (!auth.refresh) return false;
+  const res = await fetch(`${API_BASE}/api/v1/auth/refresh`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ refresh_token: auth.refresh }),
+  });
+  if (!res.ok) return false;
+  saveTokens(await res.json());
+  return true;
+}
+
+async function apiFetch(path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.body && !headers["Content-Type"]) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (auth.access) headers["Authorization"] = `Bearer ${auth.access}`;
+
+  let res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  if (res.status === 401 && (await refreshSession())) {
+    headers["Authorization"] = `Bearer ${auth.access}`;
+    res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  }
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err?.error?.message || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+const LV=s=>s>=80?'Critical':s>=60?'High':s>=30?'Medium':'Low';
+const ACT={Low:'Log the event only',Medium:'Ask the user to confirm it was them',High:'Require extra verification and change the password',Critical:'Lock the account, reset the password and turn on MFA'};
+const COL={Low:'var(--lo)',Medium:'var(--me)',High:'var(--hi)',Critical:'var(--cr)'};
+const W={a:.4,r:.35,c:.25};
+const DEV=[{id:'Phone',ic:'📱',usual:'Pixel-7',city:'Chennai'},{id:'Laptop',ic:'💻',usual:'ThinkPad',city:'Chennai'},{id:'Tablet',ic:'📲',usual:'iPad-9',city:'Chennai'}];
+// learned profile: how often the user is active per hour (behaviour profiler)
+const HIST=Array.from({length:24},(_,h)=>h>=8&&h<=23?(h>=18&&h<=22?1:.6):h<2?.08:.01);
+const st={ev:[],dev:{},tab:'Dashboard',scores:[],run:true,spam:{blocked:0,scanned:0}};
+DEV.forEach(d=>st.dev[d.id]={risk:5,last:'No events yet',locked:false});
+// ---- Anomaly ensemble: lightweight in-browser stand-ins for IsolationForest, One-Class SVM and LOF
+function models(e){
+ const rare=1-HIST[e.hour],nd=e.newDevice?1:0,f=Math.min(e.fails/8,1),tr=e.far?1:0,sp=(e.spam||0)/100;
+ const clip=x=>Math.max(0,Math.min(1,x));
+ return {'Isolation Forest':clip(.45*rare+.3*nd+.3*f+.25*tr+.3*sp),
+  'One-Class SVM':clip(.35*rare+.35*nd+.35*f+.2*tr+.35*sp),
+  'LOF':clip(.5*rare+.2*nd+.25*f+.3*tr+.25*sp)};}
+function score(e){
+ const m=models(e),A=Object.values(m).reduce((a,b)=>a+b,0)/3;
+ let rp=0;const why=[];
+ if(e.newDevice){rp+=.4;why.push('Unknown device or browser')}
+ if(e.fails>=3){rp+=Math.min(.6,e.fails*.07);why.push(e.fails+' failed attempts before this event')}
+ if(e.far){rp+=.5;why.push('Impossible travel: far-away location in a short gap')}
+ else if(e.city&&e.city!==e.homeCity&&!e.announced){rp+=.15;why.push('New location')}
+ if(e.spam>=50){rp+=Math.min(.7,e.spam/100);why.push('Message looks like spam or phishing ('+e.spam+'/100)')}
+ const R=Math.min(1,rp),C=1-HIST[e.hour];
+ if(C>.8)why.push('Rare hour for you ('+e.hour+':00)');
+ const risk=Math.round(100*(W.a*A+W.r*R+W.c*C));
+ if(!why.length)why.push('Matches your usual hour, device and place');
+ return {risk:Math.min(100,risk),A,R,C,m,why};}
+// ---- Scenarios (from the project's synthetic-data table)
+const SC={
+ normal:{n:'Normal use',mk:d=>({hour:19,newDevice:0,fails:0,city:d.city})},
+ odd:{n:'Unusual time + new device',mk:d=>({hour:3,newDevice:1,fails:0,city:d.city})},
+ brute:{n:'Brute force then success',mk:d=>({hour:4,newDevice:1,fails:8,city:d.city})},
+ travel:{n:'Legitimate travel (hard normal)',mk:d=>({hour:12,newDevice:0,fails:0,city:'Madurai',announced:1})},
+ imp:{n:'Impossible travel',mk:d=>({hour:2,newDevice:0,fails:0,city:'London',far:1})},
+ cred:{n:'Credential misuse',mk:d=>({hour:3,newDevice:1,fails:2,city:'Lagos',far:1})},
+ slow:{n:'Slow and quiet',mk:d=>({hour:23,newDevice:0,fails:3,city:d.city})}};
+function mkEvent(sc,dev,extra){
+ const d=DEV.find(x=>x.id===dev),b=SC[sc].mk(d);
+ return Object.assign({t:new Date(),device:dev,type:'login',sc,homeCity:d.city,spam:0},b,extra||{});}
+function push(e){
+ const s=score(e);e.s=s;e.level=LV(s.risk);st.ev.unshift(e);if(st.ev.length>60)st.ev.pop();
+ const D=st.dev[e.device];D.risk=Math.round(D.risk*.35+s.risk*.65);D.last=(e.type==='login'?'Login':e.type.toUpperCase())+' · '+e.level;
+ st.scores.push(s.risk);if(st.scores.length>40)st.scores.shift();
+ if(e.level==='High'||e.level==='Critical')toast(e);
+ if(st.v&&st.v.on&&st.v.auto&&(e.level==='High'||e.level==='Critical')&&Date.now()-st.v.last>7000){st.v.last=Date.now();say(e.device+'. '+PH[e.level][st.v.lang])}
+ render();}
+const SAMPLE=[
+ {type:'sms',text:'URGENT: Your SBI account is blocked. Verify KYC now at http://bit.ly/sbi-kyc-1 or lose access today'},
+ {type:'sms',text:'Hi, are we still meeting at 6 pm? Bring the lab record.'},
+ {type:'email',text:'Congratulations!! You WON a $5,000 gift card. Click http://192.168.4.5/claim and enter your OTP to receive the prize.'},
+ {type:'email',text:'Your Amazon order has shipped. Track it in the app. Thanks for shopping with us.'},
+ {type:'sms',text:'Your OTP is 482913. Do not share this code with anyone.'}];
+// ---- Spam / phishing scanner
+function scan(t){
+ let s=0;const r=[];const L=t.toLowerCase();
+ const add=(n,m)=>{s+=n;r.push(m)};
+ if(/urgent|immediately|act now|today only|final notice|suspend|blocked|expire/.test(L))add(18,'Urgency or threat language');
+ if(/verify|kyc|confirm your (account|identity)|update your (bank|card|password)|login to/.test(L))add(20,'Asks you to verify or update account details');
+ if(/won|winner|prize|lottery|gift card|free|reward|cashback|congratulations/.test(L))add(18,'Prize or reward bait');
+ if(/otp|password|pin\b|cvv|card number/.test(L)&&/(send|share|enter|reply|provide)/.test(L)&&!/do not share/.test(L))add(22,'Requests a secret code or credential');
+ if(/bit\.ly|tinyurl|t\.co|goo\.gl|cutt\.ly|rb\.gy/.test(L))add(16,'Shortened link hides the real destination');
+ if(/https?:\/\/\d{1,3}(\.\d{1,3}){3}/.test(L))add(22,'Link points to a raw IP address');
+ if(/http:\/\//.test(L))add(6,'Unencrypted (http) link');
+ if(/(paypa1|amaz0n|micr0soft|g00gle|faceb00k|sbi-|hdfc-|icici-)/.test(L)&&/https?:/.test(L))add(18,'Look-alike brand domain');
+ const caps=(t.match(/[A-Z]/g)||[]).length/Math.max(1,t.replace(/\W/g,'').length);
+ if(caps>.35&&t.length>20)add(8,'Excessive capital letters');
+ if(/[$₹€]\s?\d/.test(t))add(6,'Mentions money amounts');
+ s=Math.min(100,s);
+ if(/do not share this code/.test(L)&&s<30)r.push('Looks like a genuine OTP notice. Never forward it.');
+ if(!r.length)r.push('No spam signals found');
+ return {s,r};}
+function analyse(type,text,dev){
+ const q=scan(text);st.spam.scanned++;if(q.s>=50)st.spam.blocked++;
+ const e=mkEvent('normal',dev,{type,text,spam:q.s,hour:new Date().getHours()});
+ e.why2=q.r;push(e);return e;}
+// ---- Views
+const TABS=['Dashboard','Live Feed','Message Scanner','Assistant','Devices','Simulator','Evaluation','About'];
+const NI={Dashboard:['🏠','Home'],'Live Feed':['📡','Feed'],'Message Scanner':['✉️','Scan'],Assistant:['🎙️','Assistant'],Devices:['📱','Devices'],Simulator:['🧪','Simulate'],Evaluation:['📊','Metrics'],About:['ℹ️','About']};
+function nav(){document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t===st.tab?'on':''}" aria-label="${t}" ${t===st.tab?'aria-current="page"':''} onclick="go('${t}')"><span class="ni">${NI[t][0]}</span>${NI[t][1]}</button>`).join('')}
+function go(t){st.tab=t;nav();window.scrollTo(0,0);render();const o=document.getElementById('toast');if(o)o.classList.remove('show')}
+function tg(){const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=c==='dark'?'light':'dark'}
+function toast(e){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','alert');document.body.appendChild(t)}
+ t.className=e.level;t.innerHTML=`<b>${e.level} risk · ${e.device}</b><span>${e.s.why[0]}</span><button onclick="go('Live Feed')">View</button>`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),6000)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HL={Low:'You’re protected',Medium:'Worth a look',High:'Action needed',Critical:'Act now'};
+function ring(v,lv,s=132){const r=s/2-9,c=2*Math.PI*r,m=s/2;return `<svg viewBox="0 0 ${s} ${s}" style="width:${s}px;height:${s}px;flex:none" role="img" aria-label="${v} out of 100, ${lv}"><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${COL[lv]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 ${m} ${m})"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--tx)" font-size="${s/3.2}" font-weight="700">${v}</text></svg>`}
+function spark(a,h=120){if(a.length<2)return '<svg viewBox="0 0 400 120"></svg>';
+ const p=a.map((v,i)=>`${(i/(a.length-1)*390+5).toFixed(1)},${(112-v*1.04).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 400 120" preserveAspectRatio="none">${[30,60,80].map(y=>`<line x1="0" x2="400" y1="${112-y*1.04}" y2="${112-y*1.04}" stroke="var(--bd)" stroke-dasharray="3 4"/>`).join('')}<polyline points="${p}" fill="none" stroke="var(--ac)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+function evHtml(e,full){const tm=e.t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const label=e.type==='login'?SC[e.sc].n:(e.type.toUpperCase()+' message');
+ return `<div class="ev ${e.level}"><div class="row"><b>${DEV.find(d=>d.id===e.device).ic} ${e.device}</b><span class="pill ${e.level}">${e.level} · ${e.s.risk}</span><span class="mu">${label} · ${tm}</span></div>
+ ${e.text?`<div class="mu">“${esc(e.text.slice(0,110))}${e.text.length>110?'…':''}”</div>`:''}
+ <div>Why: ${e.s.why.join('; ')}.</div>${full?`<div class="mu">Models: ${Object.entries(e.s.m).map(([k,v])=>k+' '+v.toFixed(2)).join(' · ')} | A ${e.s.A.toFixed(2)} · R ${e.s.R.toFixed(2)} · C ${e.s.C.toFixed(2)}</div>`:''}
+ <div>➜ <b>${ACT[e.level]}</b> <span class="mu">(simulated)</span></div></div>`}
+function view(){
+ const t=st.tab,top=Math.max(0,...Object.values(st.dev).map(d=>d.risk));
+ if(t==='Dashboard'){const lv=LV(top);return `<div class="g">
+ <div class="c hero" style="border-top:4px solid ${COL[lv]}"><div class="row" style="gap:18px;flex-wrap:nowrap">${ring(top,lv)}<div><div class="mu">Overall status · risk 0 to 100</div><div class="hl">${HL[lv]}</div><p class="mu" style="margin:6px 0 0;font-size:14px">${ACT[lv]}.</p></div></div><div class="row" style="margin-top:14px"><button class="b" onclick="go('Message Scanner')">Scan a message</button><button class="b s" onclick="go('Assistant')">Ask assistant</button><button class="b s" onclick="go('Simulator')">Run simulator</button></div></div>
+ <div class="c"><h2>Risk timeline</h2>${spark(st.scores)}<div class="mu">Dashed lines mark 30, 60 and 80.</div></div>
+ <div class="c"><h2>Message shield</h2><div class="big">${st.spam.blocked}</div><p class="mu">spam or phishing messages flagged out of ${st.spam.scanned} scanned (SMS + email).</p></div></div>
+ <div class="g">${DEV.map(d=>devCard(d)).join('')}</div>
+ <div class="c"><h2>Latest alerts</h2>${st.ev.filter(e=>e.level!=='Low').slice(0,5).map(e=>evHtml(e)).join('')||'<span class="mu">No alerts yet. Events arrive every few seconds.</span>'}</div>`}
+ if(t==='Live Feed')return `<div class="c"><div class="row"><h2 style="margin:0;flex:1"><span class="live"></span>Real-time event stream</h2><button class="b s" onclick="st.run=!st.run;render()">${st.run?'Pause':'Resume'}</button></div>${st.ev.map(e=>evHtml(e,1)).join('')||'<span class="mu">Waiting for events…</span>'}</div>`;
+ if(t==='Message Scanner')return `<div class="c"><h2>Scan an SMS or email</h2><p class="mu">Paste a message. The agent scores it for spam and phishing, then feeds the result into the risk engine. Nothing leaves your browser.</p>
+ <div class="g"><select id="mt"><option value="sms">SMS</option><option value="email">Email</option></select><select id="md">${DEV.map(d=>`<option>${d.id}</option>`).join('')}</select></div>
+ <textarea id="mx" rows="4" placeholder="Paste message text here"></textarea>
+ <div class="row" style="margin-top:8px"><button class="b" onclick="doScan()">Scan message</button><button class="b s" onclick="sample()">Try a sample</button></div><div id="res"></div></div>`;
+ if(t==='Devices')return `<div class="g">${DEV.map(d=>devCard(d,1)).join('')}</div><div class="c"><h2>Protection coverage</h2><p class="mu">Each device keeps its own behaviour profile (usual hours, device, location). SMS monitoring applies to the phone and tablet; email and login monitoring apply to all three. In this proof of concept every action is simulated and nothing is actually locked.</p></div>`;
+ if(t==='Simulator')return `<div class="c"><h2>Attack simulator</h2><p class="mu">Fake users and fake IP addresses only. Pick a device and a scenario.</p><select id="sd">${DEV.map(d=>`<option>${d.id}</option>`).join('')}</select>
+ <div class="row" style="margin-top:8px">${Object.entries(SC).map(([k,v])=>`<button class="b s" onclick="sim('${k}')">${v.n}</button>`).join('')}</div></div>
+ <div class="c"><h2>Result</h2>${st.ev[0]?evHtml(st.ev[0],1):'<span class="mu">Run a scenario.</span>'}</div>
+ <div class="c"><h2>Risk formula</h2><p>Risk = 100 × (0.40·A + 0.35·R + 0.25·C)</p><ul class="mu"><li>A: anomaly score averaged over Isolation Forest, One-Class SVM and LOF</li><li>R: rule points (new device, failed logins, travel, spam)</li><li>C: context, how rare this hour is for you</li></ul><div class="row">${['Low 0–29','Medium 30–59','High 60–79','Critical 80–100'].map(x=>`<span class="pill ${x.split(' ')[0]}">${x}</span>`).join('')}</div></div>`;
+ if(t==='Assistant')return assistantView();
+ if(t==='Evaluation')return `<div class="c"><h2>Evaluate on labelled synthetic data</h2><p class="mu">Generates 400 labelled events (hard-normal cases included), flags anything scoring 60 or more, and reports metrics. These are results on simulated data, not real attacks.</p><button class="b" onclick="evaluate()">Run evaluation</button><div id="ev"></div></div>`;
+ return `<div class="c"><h2>About this agent</h2><p>AI-powered autonomous personal cyber defence: learn normal behaviour, detect anomalies, score the risk, explain the alert and recommend protection.</p>
+ <div class="tw"><table><tr><th>Module</th><th>In this app</th></tr><tr><td>M1 Data layer</td><td>Synthetic event generator, message samples</td></tr><tr><td>M2 Features</td><td>Hour, device, location, failed logins, spam signals</td></tr><tr><td>M3 Profiler</td><td>Per-user hourly activity profile</td></tr><tr><td>M4 Detection</td><td>Three-model anomaly ensemble plus rules</td></tr><tr><td>M5 Risk</td><td>0 to 100 score, four levels</td></tr><tr><td>M6 Explain</td><td>Plain-English reasons per alert</td></tr><tr><td>M7 Advice</td><td>Recommendation by level</td></tr><tr><td>M8 Dashboard</td><td>Timeline, alerts, simulator</td></tr></table></div></div>
+ <div class="c"><h2>Honest limitations</h2><ul><li>Models here are lightweight in-browser approximations. The full project trains scikit-learn models and SHAP in Python.</li><li>A web page cannot read your real SMS or inbox. Real access needs a native Android or iOS app or a mail plug-in (future work).</li><li>“Prediction” means early warning. Actions are recommended or simulated.</li><li>Results rely on synthetic data. This is a proof of concept, not a security-audited product.</li></ul></div>`}
+function devCard(d,full){const x=st.dev[d.id],lv=x.locked?'Critical':LV(x.risk);
+ return `<div class="c"><h2>${d.ic} ${d.id}</h2><span class="pill ${lv}">${x.locked?'Locked (simulated)':lv}</span><div class="bar"><i style="width:${x.risk}%;background:${COL[lv]}"></i></div><div class="mu">Risk ${x.risk} · ${x.last}</div>${full?`<div class="mu">Usual device: ${d.usual} · Home city: ${d.city}</div><div class="row" style="margin-top:8px"><button class="b s" onclick="lock('${d.id}')">${x.locked?'Unlock':'Simulate lock'}</button><button class="b s" onclick="st.dev['${d.id}'].risk=5;render()">Reset</button></div>`:''}</div>`}
+function lock(i){st.dev[i].locked=!st.dev[i].locked;render()}
+function sim(k){const d=document.getElementById('sd').value;push(mkEvent(k,d))}
+function doScan(){const tx=document.getElementById('mx').value.trim();if(!tx)return;
+ const e=analyse(document.getElementById('mt').value,tx,document.getElementById('md').value);
+ st.tab='Message Scanner';render();document.getElementById('mx').value=tx;
+ document.getElementById('res').innerHTML=`<div class="row" style="margin:12px 0;gap:16px;flex-wrap:nowrap">${ring(e.spam,LV(e.spam),88)}<div><h2 style="margin:0 0 4px">Spam score ${e.spam} out of 100</h2><span class="pill ${LV(e.spam)}">${e.spam>=50?'Likely spam or phishing':e.spam>=25?'Suspicious':'Looks fine'}</span></div></div><ul>${e.why2.map(x=>`<li>${x}</li>`).join('')}</ul>${evHtml(e,1)}`}
+function sample(){const s=SAMPLE[Math.floor(Math.random()*SAMPLE.length)];document.getElementById('mx').value=s.text;document.getElementById('mt').value=s.type}
+function evaluate(){
+ const keys=Object.keys(SC),rows=[];let tp=0,fp=0,fn=0,tn=0;const per={};
+ for(let i=0;i<400;i++){const k=keys[Math.floor(Math.random()*keys.length)],att=!['normal','travel'].includes(k)?(k==='slow'?Math.random()<.6:1):0;
+  const e=mkEvent(k,'Laptop');e.hour=(e.hour+Math.floor(Math.random()*3)-1+24)%24;if(k==='normal')e.hour=8+Math.floor(Math.random()*16);
+  if(k==='slow'&&!att){e.fails=0}
+  const s=score(e).risk,pred=s>=60;rows.push([s,att]);per[k]=per[k]||{n:0,h:0};per[k].n++;if(pred===!!att&&att)per[k].h++;
+  if(pred&&att)tp++;else if(pred&&!att)fp++;else if(!pred&&att)fn++;else tn++}
+ const P=tp/Math.max(1,tp+fp),R=tp/Math.max(1,tp+fn),F=2*P*R/Math.max(1e-9,P+R),FPR=fp/Math.max(1,fp+tn);
+ rows.sort((a,b)=>b[0]-a[0]);let c=0,ap=0,pos=rows.filter(r=>r[1]).length;rows.forEach((r,i)=>{if(r[1]){c++;ap+=c/(i+1)}});ap/=Math.max(1,pos);
+ const f=x=>(x*100).toFixed(1)+'%';
+ document.getElementById('ev').innerHTML=`<div class="g" style="margin-top:12px">${[['Precision',f(P)],['Recall',f(R)],['F1-score',f(F)],['PR-AUC (avg. precision)',ap.toFixed(3)],['False positive rate',f(FPR)]].map(([a,b])=>`<div class="c"><div class="mu">${a}</div><div class="big" style="font-size:28px">${b}</div></div>`).join('')}</div>
+ <div class="tw"><table><tr><th>Scenario</th><th>Events</th><th>Caught</th></tr>${keys.map(k=>`<tr><td>${SC[k].n}</td><td>${per[k]?per[k].n:0}</td><td>${['normal','travel'].includes(k)?'n/a (should stay low)':per[k]?per[k].h:0}</td></tr>`).join('')}</table></div><p class="mu">Rerun for a different random seed. Split by user and time, a sealed test set and detection delay belong to the full Python evaluation.</p>`}
+function render(){if(st.tab==='Message Scanner'&&document.activeElement&&document.activeElement.id==='mx')return;
+ const ci=document.getElementById('ci');if(st.tab==='Assistant'&&ci&&(ci.value||document.activeElement===ci))return;
+ const sc=window.scrollY;document.getElementById('m').innerHTML=view();window.scrollTo(0,sc);const cb=document.getElementById('cb');if(cb)cb.scrollTop=cb.scrollHeight}
+// ---- AI assistant + voice pack
+const PH={Low:{en:'Everything looks normal.',ta:'எல்லாம் இயல்பாக உள்ளது.',hi:'सब कुछ सामान्य है।'},
+ Medium:{en:'Please confirm this activity was you.',ta:'இந்தச் செயல் நீங்கள்தான் என்பதை உறுதிப்படுத்தவும்.',hi:'कृपया पुष्टि करें कि यह गतिविधि आपकी थी।'},
+ High:{en:'High risk. Verify your identity and change your password.',ta:'அதிக ஆபத்து. உங்கள் அடையாளத்தை சரிபார்த்து கடவுச்சொல்லை மாற்றவும்.',hi:'उच्च जोखिम। अपनी पहचान सत्यापित करें और पासवर्ड बदलें।'},
+ Critical:{en:'Critical threat! Lock the account, reset your password and turn on multi factor authentication.',ta:'மிக ஆபத்தான அச்சுறுத்தல்! கணக்கைப் பூட்டி, கடவுச்சொல்லை மாற்றி, பல காரணி அங்கீகாரத்தை இயக்கவும்.',hi:'गंभीर खतरा! खाता लॉक करें, पासवर्ड रीसेट करें और एमएफए चालू करें।'}};
+const PACKS={'Calm guardian':[.95,.85],'Urgent alert':[1.15,1.1],'Friendly helper':[1,1.25]};
+const LANGS={en:'en-IN',ta:'ta-IN',hi:'hi-IN'},LN={en:'English',ta:'தமிழ் (Tamil)',hi:'हिन्दी (Hindi)'};
+st.v={on:false,auto:true,pack:'Calm guardian',lang:'en',voice:'',sp:1,last:0};
+st.chat=[{r:'bot',t:'Hi, I’m your cyber defence assistant. Ask me about your risk, why an alert fired, or paste a message after the word “scan”. I can also simulate attacks and lock devices (simulated).'}];
+const CH=['Am I safe?','Why was I alerted?','What should I do?','Simulate brute force on laptop','Scan: URGENT your account is blocked, verify KYC at http://bit.ly/kyc-now'];
+const hasTTS=()=>'speechSynthesis' in window;
+function vlist(){return hasTTS()?speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(st.v.lang)):[]}
+function say(t,f){if(!hasTTS()||(!st.v.on&&!f))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANGS[st.v.lang];
+ const vs=vlist(),p=vs.find(v=>v.name===st.v.voice)||vs[0];if(p)u.voice=p;const k=PACKS[st.v.pack];u.rate=k[0]*st.v.sp;u.pitch=k[1];speechSynthesis.speak(u)}
+function vtoggle(){st.v.on=!st.v.on;if(st.v.on)say('Voice enabled. I will warn you out loud when a threat appears.',1);else if(hasTTS())speechSynthesis.cancel();render()}
+if(hasTTS())speechSynthesis.onvoiceschanged=()=>{if(st.tab==='Assistant')render()};
+function brain(q){
+ const L=q.toLowerCase(),top=Object.entries(st.dev).sort((a,b)=>b[1].risk-a[1].risk)[0],lv=LV(top[1].risk);
+ const dn=(L.match(/phone|laptop|tablet/)||[])[0],DN=dn?dn[0].toUpperCase()+dn.slice(1):null;
+ let m=q.match(/^\s*(scan|check|is this spam)[:\s-]*([\s\S]+)/i);
+ if(m&&m[2].length>8){const r=scan(m[2]);return 'Spam score '+r.s+' out of 100: '+(r.s>=50?'likely spam or phishing. Do not click any link.':r.s>=25?'suspicious. Be careful.':'looks fine.')+' '+r.r.join('. ')+'.'}
+ if(/\b(lock|unlock)\b/.test(L)&&DN){st.dev[DN].locked=!st.dev[DN].locked;return DN+' is now '+(st.dev[DN].locked?'locked':'unlocked')+' (simulated).'}
+ if(/simulate|test attack|run/.test(L)){const k=/brute|failed/.test(L)?'brute':/impossible/.test(L)?'imp':/travel/.test(L)?'travel':/credential/.test(L)?'cred':/slow/.test(L)?'slow':/night|odd|new device/.test(L)?'odd':null;
+  if(!k)return 'Tell me which scenario: brute force, impossible travel, legitimate travel, credential misuse, slow and quiet, or odd hour. Example: simulate brute force on laptop.';
+  push(mkEvent(k,DN||'Laptop'));const e=st.ev[0];return 'Simulated '+SC[k].n+' on '+e.device+'. Risk '+e.s.risk+', level '+e.level+'. '+ACT[e.level]+'.'}
+ if(/why|explain|reason|last alert|what happened/.test(L)){const e=st.ev.find(x=>x.level!=='Low');return e?'Latest alert on '+e.device+': '+e.level+' risk '+e.s.risk+'. Reasons: '+e.s.why.join('; ')+'. Recommended: '+ACT[e.level]+'.':'There are no alerts yet. Everything has matched your normal behaviour.'}
+ if(/what should i do|advice|recommend|next step|do now/.test(L))return lv==='Low'?'Nothing urgent. Keep MFA on and never share OTPs.':'Current level is '+lv+' on '+top[0]+'. '+ACT[lv]+'.';
+ if(/spam|sms|email|mail|message|phish/.test(L)&&!/otp/.test(L))return st.spam.blocked+' of '+st.spam.scanned+' scanned messages were flagged. To check one, type scan followed by the text.';
+ if(/otp/.test(L))return 'Never share an OTP with anyone, even a person claiming to be your bank. Real banks never ask for it.';
+ if(/password|mfa|2fa/.test(L))return 'Use a long unique password and turn on multi factor authentication, preferably with an authenticator app instead of SMS.';
+ if(/wifi|wi-fi|public/.test(L))return 'Avoid banking on public Wi-Fi. Use mobile data or a trusted VPN, and make sure sites use https.';
+ if(/safe|status|risk|how am i|summary|overall/.test(L))return 'Overall risk is '+top[1].risk+' ('+lv+'), highest on '+top[0]+'. Phone '+st.dev.Phone.risk+', Laptop '+st.dev.Laptop.risk+', Tablet '+st.dev.Tablet.risk+'. '+ACT[lv]+'.';
+ return 'I can report your risk, explain alerts, scan a message (type scan and paste it), simulate attacks, lock a device, or give security tips on OTPs, passwords and Wi-Fi.'}
+function send(txt){const i=document.getElementById('ci');txt=(txt||(i&&i.value)||'').trim();if(!txt)return;if(i)i.value='';
+ st.chat.push({r:'me',t:txt});const a=brain(txt);st.chat.push({r:'bot',t:a});render();say(a)}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){st.chat.push({r:'bot',t:'Voice input is not supported in this browser. Try Chrome, Edge or Safari, or type instead.'});render();return}
+ const r=new R();r.lang=LANGS[st.v.lang];r.onresult=e=>send(e.results[0][0].transcript);r.onerror=()=>{};r.start()}
+function assistantView(){const vs=vlist(),o=(a,s)=>a.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('');
+ return `<div class="c"><h2>🎙️ Voice pack</h2><div class="row"><button class="b" onclick="vtoggle()">${st.v.on?'Voice on (tap to mute)':'Enable voice'}</button><button class="b s" onclick="say('This is your cyber defence assistant.',1)">Test voice</button></div>
+ ${hasTTS()?'':'<p class="mu">Speech output is not supported in this browser.</p>'}
+ <div class="g" style="margin-top:8px"><label>Voice style<select onchange="st.v.pack=this.value">${o(Object.keys(PACKS),st.v.pack)}</select></label>
+ <label>Language<select onchange="st.v.lang=this.value;st.v.voice='';render()">${Object.entries(LN).map(([k,v])=>`<option value="${k}" ${k===st.v.lang?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>Device voice<select onchange="st.v.voice=this.value"><option value="">Default</option>${vs.map(v=>`<option ${v.name===st.v.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+ <label>Speed<input type="range" min=".7" max="1.4" step=".1" value="${st.v.sp}" oninput="st.v.sp=+this.value"></label></div>
+ <label style="margin-top:8px"><input type="checkbox" style="width:auto" ${st.v.auto?'checked':''} onchange="st.v.auto=this.checked"> Speak High and Critical alerts automatically</label>
+ ${!vs.length&&hasTTS()?'<p class="mu">No installed voice found for this language, so your device default will be used.</p>':''}</div>
+ <div class="c"><h2>Assistant</h2><div id="cb" style="max-height:320px;overflow-y:auto">${st.chat.map(c=>`<div class="bub ${c.r}">${esc(c.t)}</div>`).join('')}</div>
+ <div class="row" style="margin:8px 0">${CH.map((c,i)=>`<button class="b s" onclick="send(CH[${i}])">${esc(c.length>34?c.slice(0,32)+'…':c)}</button>`).join('')}</div>
+ <div class="row"><input id="ci" style="flex:1;min-width:140px;width:auto" placeholder="Ask: Am I safe? Why was I alerted?" onkeydown="if(event.key==='Enter')send()"><button class="b" onclick="send()">Send</button><button class="b s" onclick="mic()" aria-label="Speak to the assistant">🎤</button></div></div>`}
+// live stream
+const POOL=['normal','normal','normal','normal','normal','travel','odd','slow','brute','imp','cred'];
+setInterval(()=>{if(!st.run)return;if(['Message Scanner','Evaluation','Simulator'].includes(st.tab))return;
+ const d=DEV[Math.floor(Math.random()*3)].id;
+ if(Math.random()<.35){const s=SAMPLE[Math.floor(Math.random()*SAMPLE.length)];analyse(d==='Laptop'?'email':s.type,s.text,d)}
+ else push(mkEvent(POOL[Math.floor(Math.random()*POOL.length)],d))},3500);
+for(let i=0;i<3;i++)push(mkEvent('normal',DEV[i].id));
+nav();render();
+</script></body></html>
